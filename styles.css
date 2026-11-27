@@ -400,7 +400,7 @@ body{
     max-width: 34ch;
     color: rgba(255,220,235,.84);
     line-height: 1.55;
-    font-size: clamp(.85rem, 2.4vw, 1rem);
+    font-size: clamp(.95rem, 2.8vw, 1.12rem);
 }
 .welcome-illustration {
     font-size: clamp(3.4rem, 13vw, 5.8rem);
@@ -418,75 +418,27 @@ body{
 .welcome-decor-one { top: 10%; left: 10%; font-size: 1.7rem; }
 .welcome-decor-two { right: 10%; bottom: 14%; font-size: 2.1rem; }
 
-/* ═══ COUNTDOWN TIMER ═══ */
-.countdown-wrapper {
-    width: 100%;
-    max-width: 340px;
-    padding: .85rem .9rem;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(253, 233, 162, 0.28);
-    box-shadow: 0 10px 26px rgba(15, 4, 28, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    animation: timerReveal .45s cubic-bezier(.22,1,.36,1) both;
-}
-@keyframes timerReveal {
-    from { opacity: 0; transform: translateY(-10px) scale(.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-}
-.countdown-label {
-    font-size: .72rem;
-    text-transform: uppercase;
-    letter-spacing: .14em;
-    color: #ffd2e5;
-    margin-bottom: .55rem;
-}
-.countdown-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: .45rem;
-}
-.countdown-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: .5rem .25rem;
-    border-radius: 12px;
-    background: rgba(26, 8, 40, 0.55);
-    border: 1px solid rgba(255, 180, 210, 0.2);
-}
-.countdown-num {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: clamp(1.25rem, 4.4vw, 1.65rem);
-    font-weight: 500;
-    color: #fde9a2;
-    line-height: 1.1;
-    font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 14px rgba(253, 233, 162, 0.3);
-}
-.countdown-unit {
-    margin-top: .2rem;
-    font-size: .62rem;
-    text-transform: uppercase;
-    letter-spacing: .1em;
-    color: rgba(255, 220, 235, 0.72);
-}
-
 .choice-buttons {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: .85rem;
+    gap: 1.1rem;
     width: 100%;
-    min-height: 54px;
+    min-height: 60px;
     margin-top: .25rem;
     transition: transform .35s ease;
 }
 .choice-buttons .btn { min-width: 112px; min-height: 44px; justify-content: center; transition: transform .25s ease, opacity .25s ease; }
 .yes-btn { transform-origin: center; }
 .no-btn { transform-origin: center; }
-.tiny-note { color: rgba(255,200,220,.52); font-size: .72rem; letter-spacing: .08em; }
+.tiny-note {
+    color: #ffd2e5;
+    font-size: clamp(.78rem, 2.3vw, .88rem);
+    letter-spacing: .04em;
+    min-height: 1.4em;
+    transition: opacity .2s ease;
+}
 
 /* ═══ ENVELOPE & GLASSY LETTER ═══ */
 .envelope-button {
@@ -619,8 +571,6 @@ body{
         border-radius: 18px;
     }
     .screen-title { font-size: clamp(2rem, 8.8vw, 2.75rem); }
-    .countdown-wrapper { padding: .7rem .65rem; }
-    .countdown-grid { gap: .35rem; }
     .letter-content {
         padding: .95rem 1.05rem;
         font-size: .88rem;
