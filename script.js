@@ -21,28 +21,33 @@ document.addEventListener('DOMContentLoaded', () => {
     let customAge = '25';
 
     // --- MARGARET'S BIRTHDAY EXPERIENCE ---
-    const welcomeScreen    = document.getElementById('welcome-screen');
-    const letterScreen     = document.getElementById('letter-screen');
-    const yesBtn           = document.getElementById('yes-btn');
-    const noBtn            = document.getElementById('no-btn');
-    const countdownWrapper = document.getElementById('countdown-wrapper');
-    const cdDays           = document.getElementById('cd-days');
-    const cdHours          = document.getElementById('cd-hours');
-    const cdMinutes        = document.getElementById('cd-minutes');
-    const cdSeconds        = document.getElementById('cd-seconds');
-    const envelopeBtn      = document.getElementById('envelope-btn');
-    const letterContent    = document.getElementById('letter-content');
-    const typedMessage     = document.getElementById('typed-message');
-    const continueBtn      = document.getElementById('continue-btn');
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const letterScreen  = document.getElementById('letter-screen');
+    const yesBtn        = document.getElementById('yes-btn');
+    const noBtn         = document.getElementById('no-btn');
+    const tinyNote      = document.getElementById('tiny-note');
+    const envelopeBtn   = document.getElementById('envelope-btn');
+    const letterContent = document.getElementById('letter-content');
+    const typedMessage  = document.getElementById('typed-message');
+    const continueBtn   = document.getElementById('continue-btn');
 
-    // Target unlock time: 19 Nov 2026, 21:00 (9:00 PM) IST (+05:30)
-   const UNLOCK_TIMESTAMP = new Date('2026-11-27T10:00:00+05:30').getTime();
+    const NO_SHOWER_MESSAGES = [
+        "Eww, you dirty bug! Go take a bath first 🪲🚿",
+        "No shower on your birthday?! Brave choice, stinky 🤢",
+        "I can literally smell you through the screen right now 👃💨",
+        "Soap and water won't bite, I promise! 🧼💦",
+        "25 years old and still allergic to the shower? 💀",
+        "Even the birthday candles are refusing to light near you 🕯️😵",
+        "Stop clicking NO and go scrub yourself, goblin! 🧌🚿",
+        "Alert: Biohazard detected on Margaret's device ⚠️🦠",
+        "Not even perfume can save this situation anymore 🌸🚫",
+        "Fine, stay stinky... or just go shower and click YES! 😂🚿"
+    ];
 
     const LETTER_TEXT = "Happy 25th Birthday, Margaret! 💜\n\nI hope your day is filled with laughter, lovely surprises, good food, and all the little things that make you happy. Thank you for being such a wonderful best friend.\nI may not be able to fix all the things in your life, but I will stay with you until you feel lighter.";
 
     let noClicks = 0;
     let typingTimer = null;
-    let countdownInterval = null;
     let letterOpened = false;
 
     document.title = "A Birthday Surprise for Margaret 💜";
@@ -97,60 +102,23 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function padZero(num) {
-        return String(num).padStart(2, '0');
-    }
-
-    function updateCountdown() {
-        const now = Date.now();
-        const diff = UNLOCK_TIMESTAMP - now;
-
-        if (diff <= 0) {
-            clearInterval(countdownInterval);
-            countdownInterval = null;
-            cdDays.textContent = '00';
-            cdHours.textContent = '00';
-            cdMinutes.textContent = '00';
-            cdSeconds.textContent = '00';
-            showStage('letter');
-            return;
-        }
-
-        const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours   = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / (1000 * 60)) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
-
-        cdDays.textContent    = padZero(days);
-        cdHours.textContent   = padZero(hours);
-        cdMinutes.textContent = padZero(minutes);
-        cdSeconds.textContent = padZero(seconds);
-    }
-
     yesBtn.addEventListener('click', () => {
-        if (Date.now() >= UNLOCK_TIMESTAMP) {
-            showStage('letter');
-            return;
-        }
-
-        // Reveal timer above the YES/NO buttons and start ticking
-        countdownWrapper.hidden = false;
-        updateCountdown();
-
-        if (!countdownInterval) {
-            countdownInterval = setInterval(updateCountdown, 1000);
-        }
+        showStage('letter');
     });
 
     noBtn.addEventListener('click', () => {
+        const msg = NO_SHOWER_MESSAGES[noClicks % NO_SHOWER_MESSAGES.length];
+        tinyNote.textContent = msg;
+
         noClicks++;
-        const yesScale = Math.min(1 + noClicks * 0.13, 2.25);
-        const noScale = Math.max(1 - noClicks * 0.11, 0.42);
-        yesBtn.style.transform = `scale(${yesScale})`;
-        yesBtn.style.zIndex = '2';
+        const noScale = Math.min(1 + noClicks * 0.13, 2.25);
+        const yesScale = Math.max(1 - noClicks * 0.08, 0.55);
+
         noBtn.style.transform = `scale(${noScale})`;
-        noBtn.style.opacity = String(Math.max(1 - noClicks * 0.08, 0.35));
-        noBtn.textContent = noClicks >= 5 ? 'Still no? 😅' : 'NO 🙈';
+        noBtn.style.zIndex = '2';
+        yesBtn.style.transform = `scale(${yesScale})`;
+        yesBtn.style.opacity = String(Math.max(1 - noClicks * 0.05, 0.55));
+        noBtn.textContent = noClicks >= 10 ? 'STILL NO?! 🤢' : 'NO 🙈';
     });
 
     envelopeBtn.addEventListener('click', () => {
